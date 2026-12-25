@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sinucaos">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="icone.png">
+<title>Sinucaos</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f0805; overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; font-family: Arial, sans-serif; color: #ffe6b0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: 0; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .tela { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #0f0805; text-align: center; padding: 16px; box-sizing: border-box; }
+  .tela img { width: min(34vh, 180px); border-radius: 22%; }
+  #trilho { width: min(60vw, 340px); height: 14px; border: 2px solid #96682f; border-radius: 9px; overflow: hidden; }
+  #barra { width: 0; height: 100%; background: #ff8a1e; }
+  #girar { display: none; font-size: 22px; font-weight: bold; }
+  @media (orientation: portrait) and (pointer: coarse) { #girar { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="jogo" tabindex="-1"></canvas>
+<div class="tela" id="carga"><img src="icone.png" alt="Sinucaos"><div id="trilho"><div id="barra"></div></div><div id="aviso">Carregando...</div></div>
+<div class="tela" id="girar"><img src="icone.png" alt=""><div>Vire o celular de lado para jogar</div></div>
+<script>
+  var $ = function (i) { return document.getElementById(i); };
+  ["gesturestart", "dblclick", "contextmenu"].forEach(function (e) { document.addEventListener(e, function (v) { v.preventDefault(); }, { passive: false }); });
+  document.addEventListener("touchmove", function (v) { v.preventDefault(); }, { passive: false });
+  // Alguns navegadores recusam prender o mouse; isso não atrapalha o jogo, então não mostra alerta.
+  window.addEventListener("unhandledrejection", function (e) { if (/pointer ?lock/i.test(String(e.reason && e.reason.message || e.reason))) { e.preventDefault(); e.stopImmediatePropagation(); } });
+  function falha(m) { $("carga").style.display = "flex"; $("aviso").textContent = "Não consegui abrir o jogo. Atualize a página. (" + m + ")"; }
+  var s = document.createElement("script"); s.src = "Build/728513c121f495ea33c6d7a5114653d3.loader.js";
+  s.onerror = function () { falha("arquivo não carregou"); };
+  s.onload = function () {
+    createUnityInstance($("jogo"), {
+      dataUrl: "Build/d679395dead0e1dac5c6b9800b600285.data.unityweb", frameworkUrl: "Build/6fdb1ea950ad9005be526a1a76e15b33.framework.js.unityweb", codeUrl: "Build/e7c9323dc71e2d3868ad243b19244dff.wasm.unityweb",
+      companyName: "MyGame", productName: "Sinucaos", productVersion: "1.3",
+      streamingAssetsUrl: "StreamingAssets", devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2), showBanner: function (m, t) { if (t === "error") falha(m); }
+    }, function (p) { $("barra").style.width = Math.round(p * 100) + "%"; })
+    .then(function () { $("carga").style.display = "none"; $("jogo").focus(); }).catch(function (e) { falha(e); });
+  };
+  document.body.appendChild(s);
+</script>
+</body>
+</html>
