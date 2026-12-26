@@ -32,12 +32,12 @@
   // Alguns navegadores recusam prender o mouse; isso não atrapalha o jogo, então não mostra alerta.
   window.addEventListener("unhandledrejection", function (e) { if (/pointer ?lock/i.test(String(e.reason && e.reason.message || e.reason))) { e.preventDefault(); e.stopImmediatePropagation(); } });
   function falha(m) { $("carga").style.display = "flex"; $("aviso").textContent = "Não consegui abrir o jogo. Atualize a página. (" + m + ")"; }
-  var s = document.createElement("script"); s.src = "Build/4b7c8d3b11f00e75f587f00082783fcc.loader.js";
+  var s = document.createElement("script"); s.src = "Build/8628785a245f4317bfdc8da5cbd67184.loader.js";
   s.onerror = function () { falha("arquivo não carregou"); };
   s.onload = function () {
     createUnityInstance($("jogo"), {
-      dataUrl: "Build/126c6609650a11f10d52d7693eb07759.data.unityweb", frameworkUrl: "Build/f7e0f063ed5b097dc510cb1291882552.framework.js.unityweb", codeUrl: "Build/4a1f9caa6a8317fb1727597d7728b488.wasm.unityweb",
-      companyName: "MyGame", productName: "Sinucaos", productVersion: "1.8",
+      dataUrl: "Build/0bcbc2c89c1cbc5cae6bdbe3a2b00dce.data.unityweb", frameworkUrl: "Build/a0d7c43e535c3ce8024c57692b65bafd.framework.js.unityweb", codeUrl: "Build/1763cf8b839d976b66c9378090a98180.wasm.unityweb",
+      companyName: "MyGame", productName: "Sinucaos", productVersion: "1.9",
       streamingAssetsUrl: "StreamingAssets", devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2), showBanner: function (m, t) { if (t === "error") falha(m); }
     }, function (p) { $("barra").style.width = Math.round(p * 100) + "%"; })
     .then(function () { $("carga").style.display = "none"; $("jogo").focus(); }).catch(function (e) { falha(e); });
