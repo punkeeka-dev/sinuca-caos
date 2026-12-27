@@ -1,6 +1,6 @@
-# Sinucaos
+# Robots Hate Ball
 
-Você é uma bola na mesa de sinuca. Jogue contra o computador ou com um amigo, por código de sala.
+Você é uma bola na mesa de sinuca, e os robôs não gostam disso. Jogue a História, com 12 etapas, ou entre em partidas online com seus amigos.
 
 **[Jogar no navegador](https://punkeeka-dev.github.io/sinuca-caos/)**: não precisa instalar. É a opção para iPhone; jogue com o celular deitado.
 
