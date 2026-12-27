@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sinucaos">
+<meta name="apple-mobile-web-app-title" content="Robots Hate Ball">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="icon" href="icone.png">
-<title>Sinucaos</title>
+<title>Robots Hate Ball</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0f0805; overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; font-family: Arial, sans-serif; color: #ffe6b0; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: 0; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -23,7 +23,7 @@
 </head>
 <body>
 <canvas id="jogo" tabindex="-1"></canvas>
-<div class="tela" id="carga"><img src="icone.png" alt="Sinucaos"><div id="trilho"><div id="barra"></div></div><div id="aviso">Carregando...</div></div>
+<div class="tela" id="carga"><img src="icone.png" alt="Robots Hate Ball"><div id="trilho"><div id="barra"></div></div><div id="aviso">Carregando...</div></div>
 <div class="tela" id="girar"><img src="icone.png" alt=""><div>Vire o celular de lado para jogar</div></div>
 <script>
   var $ = function (i) { return document.getElementById(i); };
@@ -32,12 +32,12 @@
   // Alguns navegadores recusam prender o mouse; isso não atrapalha o jogo, então não mostra alerta.
   window.addEventListener("unhandledrejection", function (e) { if (/pointer ?lock/i.test(String(e.reason && e.reason.message || e.reason))) { e.preventDefault(); e.stopImmediatePropagation(); } });
   function falha(m) { $("carga").style.display = "flex"; $("aviso").textContent = "Não consegui abrir o jogo. Atualize a página. (" + m + ")"; }
-  var s = document.createElement("script"); s.src = "Build/e8f9f37a629fb63a6d6e1e430e46706b.loader.js";
+  var s = document.createElement("script"); s.src = "Build/58f50fcd3e18eb159a0d35f07aac2a89.loader.js";
   s.onerror = function () { falha("arquivo não carregou"); };
   s.onload = function () {
     createUnityInstance($("jogo"), {
-      dataUrl: "Build/338373ba883783df18a14d9dc63312cb.data.unityweb", frameworkUrl: "Build/97429a05b0eda7bcd24586bb402dfa73.framework.js.unityweb", codeUrl: "Build/30bc5d666b197194f68df4203343b72b.wasm.unityweb",
-      companyName: "MyGame", productName: "Sinucaos", productVersion: "1.11",
+      dataUrl: "Build/18eb550d080179f5106b1eb80e6e34a9.data.unityweb", frameworkUrl: "Build/2bb17b58c70d8e1cbb9127f71665826b.framework.js.unityweb", codeUrl: "Build/5c9097b656faa7eb69a3e0a6d87dce65.wasm.unityweb",
+      companyName: "MyGame", productName: "Robots Hate Ball", productVersion: "1.12",
       streamingAssetsUrl: "StreamingAssets", devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2), showBanner: function (m, t) { if (t === "error") falha(m); }
     }, function (p) { $("barra").style.width = Math.round(p * 100) + "%"; })
     .then(function () { $("carga").style.display = "none"; $("jogo").focus(); }).catch(function (e) { falha(e); });

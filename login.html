@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Login</title>
+<style>body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; background: #0f0805; color: #ffe6b0; font: bold 22px Arial, sans-serif; text-align: center; padding: 16px; box-sizing: border-box; }</style>
+</head>
+<body><p id="p">Um instante...</p>
+<script>
+  // O Google ou o Facebook devolve a resposta aqui. A página repassa ao jogo, que está aberto em outra janela do mesmo site, e se fecha.
+  var h = location.hash.slice(1), q = location.search.slice(1), p = document.getElementById("p"); history.replaceState(null, "", location.pathname);
+  if (h.indexOf("state=") < 0) h = q;   // o Facebook avisa a desistência depois do ?
+  if (!h || !window.BroadcastChannel) p.textContent = "Volte para o jogo e tente de novo.";
+  else { var c = new BroadcastChannel("sinucaos-login"); c.postMessage(h); p.textContent = "Pronto! Pode fechar esta janela e voltar para o jogo."; setTimeout(function () { window.close(); }, 400); }
+</script>
+</body>
+</html>
