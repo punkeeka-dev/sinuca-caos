@@ -3,187 +3,327 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sinucaos</title>
-<meta name="claude:search" content="Página do jogo Sinucaos, em que o jogador é uma bola na mesa de sinuca. Mostra regras, controles, modos com amigo e download para Android e Windows, com uma barra fixa embaixo. Visual de bar com feltro verde, madeira escura e laranja.">
-<meta name="description" content="Você é uma bola na mesa de sinuca. Jogue contra o computador ou com um amigo, no Android, no Windows ou no navegador.">
+<title>Robots Hate Ball</title>
+<meta name="claude:search" content="Página do jogo Robots Hate Ball, em que o jogador é uma bola na mesa de sinuca contra robôs. Mostra regras, controles, história com seis mapas e chefes, modos, oficina e download para Android, Windows e navegador, com uma barra fixa embaixo. Visual de bar com feltro verde, preto, vermelho e botões cromados.">
+<meta name="description" content="Você é uma bola na mesa de sinuca, e os robôs não gostam disso. História com 6 chefes, Battle Royale, Corrida e Fun Mode. No Android, no Windows ou no navegador.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sinucaos">
-<meta property="og:description" content="Você é uma bola na mesa de sinuca. Jogue contra o computador ou com um amigo.">
-<meta property="og:image" content="https://raw.githubusercontent.com/punkeeka-dev/sinuca-caos/main/assets/capa.jpg">
+<meta property="og:url" content="https://sinuca-caos.vercel.app/">
+<meta property="og:title" content="Robots Hate Ball">
+<meta property="og:description" content="Você é uma bola na mesa de sinuca, e os robôs não gostam disso.">
+<meta property="og:image" content="https://sinuca-caos.vercel.app/assets/capa.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#160b06">
+<meta name="theme-color" content="#0b0a0b">
 <link rel="icon" href="assets/icone.png">
 <link rel="apple-touch-icon" href="assets/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Jersey+15&display=swap">
 <style>
-:root{color-scheme:dark;--bar:#160b06;--wood:#4a200f;--felt:#0f6b3f;--felt2:#0a4f2e;--cream:#fff1d2;--gold:#ffb52e;--ink:#2a1006;--odd:#e8761a;--even:#2c6cbd}
+:root{color-scheme:dark;--black:#0b0a0b;--coal:#191617;--red:#d5121d;--felt:#0c6a3b;--felt2:#084a29;--wood:#4b1d0e;--white:#fbf5ec;--dim:#cbbfb3;--gold:#ffd24d;--odd:#ff5a0a;--even:#0a5cff;--px:"Jersey 15","Arial Narrow",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bar);color:var(--cream);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
-h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
-h2{font-weight:900;font-stretch:120%;font-size:clamp(32px,5vw,52px);line-height:1.05;text-wrap:balance}
-h3{font-weight:800;font-stretch:112%;font-size:22px;line-height:1.2}
+body{margin:0;background:var(--black);color:var(--white);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+h2{font-weight:900;font-stretch:118%;font-size:clamp(31px,4.8vw,52px);line-height:1.05;text-wrap:balance;max-width:20em}
+h3{font-weight:800;font-stretch:112%;font-size:21px;line-height:1.2}
+.lead{margin-top:14px;font-size:19px;max-width:38em}
 a{color:inherit}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .band{padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,16px)}
-.in{max-width:1160px;margin:auto}
+.in{max-width:1180px;margin:auto}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;justify-content:center;text-align:center;padding:clamp(28px,6vh,64px) 16px 0;background:var(--bar)}
-.hero .mesa{position:absolute;inset:auto 0 0;width:100%;height:82%;object-fit:cover;object-position:56% 100%;-webkit-mask-image:linear-gradient(#0000,#000 30%);mask-image:linear-gradient(#0000,#000 30%)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bar) 18%,#160b06b3 36%,#160b0600 62%)}
-.hero div{position:relative;z-index:1}
-.hero h1 img{width:min(86vw,720px);height:auto;margin:auto}
-.hero p{font-size:clamp(19px,2.4vw,25px);font-weight:600;line-height:1.35;max-width:30em;margin:14px auto 0;text-wrap:balance}
+/* Botões do jogo: tela preta com moldura cromada */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:6px 22px;border:4px solid #e9e3dd;border-bottom-color:#a89f98;border-radius:18px;background:#0d0d10;box-shadow:0 5px 0 #565053,0 12px 22px #0008;color:#fff;text-decoration:none;font:400 27px/1 var(--px);letter-spacing:.03em;text-transform:uppercase}
+.btn svg{width:26px;height:26px}
+.btn:hover{background:#2a2a31}
+.btn.me{background:var(--red)}.btn.me:hover{background:#ee2430}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;justify-content:center;text-align:center;padding:clamp(16px,3.5vh,40px) 16px 0;background:radial-gradient(ellipse at 50% 20%,#0f7a45,#07351e 75%)}
+.hero .mesa{position:absolute;inset:auto 0 0;width:100%;height:54%;object-fit:cover;object-position:52% 0;-webkit-mask-image:linear-gradient(#0000,#000 34%);mask-image:linear-gradient(#0000,#000 34%)}
+.hero>div{position:relative;z-index:1}
+.hero h1 img{height:clamp(150px,36vh,350px);width:auto;max-width:88vw;object-fit:contain;margin:auto}
+.hero p{font-size:clamp(18px,2.2vw,23px);font-weight:700;line-height:1.35;max-width:27em;margin:8px auto 18px;text-wrap:balance;text-shadow:0 2px 6px #000a}
+.three{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 
 .rules{background:var(--felt)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);margin-top:40px}
-.steps h3{margin:20px 0 6px}
-.balls{display:flex;flex-wrap:wrap;gap:6px;min-height:84px;align-content:center}
-.b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#ffffff70,#fff0 38%),var(--c);box-shadow:inset -4px -5px 8px #0005,3px 6px 0 #0003}
-.b i{width:21px;height:21px;border-radius:50%;background:#fff6e3;color:#1a0d07;font:800 13px/21px Archivo,Arial,sans-serif;text-align:center}
-.odd{--c:var(--odd)}.even{--c:var(--even)}.last{--c:#16120f}
-.b.big{width:84px;height:84px}.b.big i{width:44px;height:44px;font-size:26px;line-height:44px}
-.level{margin-top:clamp(44px,6vw,72px);background:var(--felt2);border-radius:20px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(24px,4vw,56px);align-items:center}
-.level p{margin-top:8px}
-.rounds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center;font-weight:800;font-stretch:112%}
-.rounds span{background:var(--gold);color:var(--ink);border-radius:12px;padding:16px 2px;font-size:24px;line-height:1.1}
-.rounds span:last-child{background:none;color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
-.rounds small{display:block;font-size:13px;font-weight:600;font-stretch:100%}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,3vw,40px);margin-top:40px}
+.steps h3{margin:18px 0 6px}
+.balls{display:flex;gap:8px;height:78px;align-items:center}
+.b{width:74px;height:74px;border-radius:50%;box-shadow:inset -9px -11px 16px #0007,inset 6px 7px 12px #fff5,4px 8px 0 #0003}
+.odd{background:repeating-linear-gradient(-22deg,var(--odd) 0 13px,#9c2c00 13px 19px)}
+.even{background:radial-gradient(circle,#00197a 0 28%,#0000 30%) 0 0/25px 25px,radial-gradient(circle,#00197a 0 24%,#0000 26%) 12px 13px/25px 25px,var(--even)}
+.final{background:linear-gradient(-14deg,#0000 40%,#ffc42e 40% 45%,#0000 45% 57%,#ffc42e 57% 62%,#0000 62%),#111}
+.turns{margin-top:clamp(40px,6vw,68px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.turns>div{background:var(--felt2);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.turns b{display:flex;align-items:center;gap:12px;font:400 36px/1 var(--px);letter-spacing:.03em;text-transform:uppercase;color:#7dff9b;margin-bottom:10px}
+.turns .def b{color:#ff8d8d}
+.turns svg{width:32px;height:32px}
+.facts{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px clamp(24px,4vw,56px)}
+.facts li{padding-left:22px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--gold)}
 
-.play{background:var(--bar)}
 .shot{margin:36px 0 0}
 .shot img{width:100%;height:auto;border-radius:16px}
-figcaption{margin-top:10px;font-size:15px;color:#e2c9a2}
+figcaption{margin-top:10px;font-size:15px;color:var(--dim)}
 .ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,5vw,72px);margin-top:44px}
-dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid #ffffff24}
 dl{margin-top:10px}
+dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid #ffffff24}
 dt{font-weight:800;color:var(--gold)}
-.boost{margin-top:48px;background:var(--wood);border-radius:20px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(28px,5vw,72px)}
-.boost h3{grid-column:1/-1;font-size:28px}
+.boost{margin-top:48px;background:var(--coal);border-radius:20px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(28px,5vw,72px)}
+.boost h3,.boost .full{grid-column:1/-1}.boost h3{font-size:26px}
 .boost b{display:block;font-size:19px}
-.bar{height:18px;border-radius:9px;background:#0006;margin:12px 0;overflow:hidden}
+.bar{height:18px;border-radius:9px;background:#000;margin:12px 0;overflow:hidden}
 .bar i{display:block;height:100%;background:#4aa8ff;border-radius:9px}
-.bar .f{background:var(--gold)}
 
-.friend{background:var(--gold);color:var(--ink)}
-.friend .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px clamp(28px,6vw,88px);align-items:center}
-.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0}
-.friend img{width:min(100%,340px);height:auto;border-radius:10px;transform:rotate(5deg);box-shadow:10px 14px 0 #2a100630;margin:auto}
+.story{padding-top:16px;padding-bottom:0}
+.cine{margin:36px calc(-1*max(5vw,16px)) 0}
+.cine img{width:100%;max-height:92vh;object-fit:cover;object-position:50% 100%}
+.maps{background:var(--wood)}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px calc(-1*max(5vw,16px)) 0;padding:0 max(5vw,16px) 16px;scroll-padding-inline:max(5vw,16px)}
+.map{flex:0 0 min(84vw,430px);scroll-snap-align:start;background:var(--black);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.map>img{width:100%;aspect-ratio:2;object-fit:cover}
+.map>div{padding:18px 20px 22px}
+.map h3{color:var(--gold);font-size:22px}
+.boss{display:flex;gap:14px;margin-top:16px}
+.boss img{width:84px;height:84px;flex:none}
+.boss b{font-size:18px;font-weight:800}
+.map small{font-size:15px;color:var(--dim)}
+.arrows{display:flex;gap:10px;margin-top:10px}
+.arrows button{width:52px;height:48px;border-radius:14px;border:3px solid #e9e3dd;background:#0d0d10;color:#fff;cursor:pointer;display:grid;place-items:center}
+.arrows svg{width:22px;height:22px}
 
-.get{background:var(--wood);padding-bottom:170px}
-.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
-.dl a{display:flex;flex-direction:column;gap:8px;background:var(--bar);border-radius:18px;padding:26px 24px;text-decoration:none}
-.dl a:hover{background:#2a150b}
-.dl span{flex:1}
-.dl b{font-size:18px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
-.dl .me{background:var(--gold);color:var(--ink)}.dl .me:hover{background:#ffc658}.dl .me b{color:var(--ink)}
-.note{margin-top:28px;max-width:44em}
+.modes{background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.mode{background:var(--black);border-radius:20px;overflow:hidden}
+.mode img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.mode div{padding:18px 20px 24px}
+.mode h3{font:400 36px/1 var(--px);letter-spacing:.03em;text-transform:uppercase;margin-bottom:8px}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 22px;margin-top:20px}
+.perks li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;font-size:15px;line-height:1.35}
+.perks i{width:54px;height:54px;background:url(assets/perks.webp) 0 0/400% 400%}
+.perks b{display:block;font-size:16px}
+.modes h3.sub{margin-top:44px;font-size:24px}
 
-.dock{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(36px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:2px;padding:7px;border-radius:20px;background:#160b06;box-shadow:0 0 0 2px #ffb52e59,0 12px 30px #000a;white-space:nowrap}
-.dock a{display:flex;align-items:center;min-height:52px;padding:0 clamp(11px,3.2vw,22px);border-radius:14px;text-decoration:none;font-weight:700;font-size:16px}
-.dock a:hover,.dock .on{background:#ffffff1f}
-.dock .go{margin-left:4px;gap:8px;background:linear-gradient(#ffc94f,#ff9d24);color:var(--ink);font-weight:900;font-size:18px;box-shadow:inset 0 -4px 0 #c0600d}
-.dock .go:hover{background:linear-gradient(#ffd672,#ffab42)}
-.dock svg{width:20px;flex:none}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px clamp(28px,5vw,72px);align-items:center}
+.two img{border-radius:16px;width:100%;height:auto}
+.list{margin-top:20px;display:grid;gap:12px}
+.list b{color:var(--gold)}
+.online{background:var(--felt2)}
+.online .two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.online .two>img{width:min(100%,320px);border-radius:10px;transform:rotate(5deg);box-shadow:10px 14px 0 #0004;margin:auto}
 
+.get{background:var(--black);padding-bottom:180px}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.card{background:var(--coal);border-radius:22px;padding:24px 22px 28px;display:flex;flex-direction:column}
+.card.me{box-shadow:0 0 0 3px var(--red)}
+.card header{display:flex;align-items:center;gap:14px}
+.card header svg{width:46px;height:46px;color:var(--gold)}
+.card header p{font-size:15px;color:var(--dim)}
+.how{margin:22px 0 26px;display:grid;gap:14px;flex:1;align-content:start}
+.how li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;line-height:1.35}
+.how span{width:58px;height:58px;border-radius:16px;background:var(--felt);display:grid;place-items:center}
+.how svg{width:32px;height:32px}
+.note{margin-top:26px;max-width:46em;color:var(--dim)}
+
+.dock{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(36px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:2px;padding:6px;border-radius:22px;background:#0d0d10;border:3px solid #e9e3dd;border-bottom-color:#a89f98;box-shadow:0 5px 0 #565053,0 14px 30px #000a;white-space:nowrap}
+.dock a{display:flex;align-items:center;min-height:50px;padding:0 clamp(10px,3vw,22px);border-radius:14px;text-decoration:none;font:400 23px/1 var(--px);letter-spacing:.02em;text-transform:uppercase}
+.dock a:hover,.dock .on{background:#ffffff26}
+.dock .go{margin-left:4px;gap:8px;background:var(--red);font-size:27px}
+.dock .go:hover{background:#ee2430}
+.dock svg{width:20px;height:20px;stroke-width:3}
+
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.perks{grid-template-columns:repeat(2,minmax(0,1fr))}.dl,.grid{grid-template-columns:minmax(0,1fr)}.how{gap:12px}}
 @media(max-width:760px){
-.steps,.level,.ctl,.boost,.friend .in,.dl{grid-template-columns:minmax(0,1fr)}
-.balls{min-height:0}
+.turns,.facts,.ctl,.boost,.two,.online .two{grid-template-columns:minmax(0,1fr)}
 .shot{margin-inline:calc(-1*max(5vw,16px))}.shot img{border-radius:0}figcaption{padding-inline:max(5vw,16px)}
-.friend img{width:230px}
-.hero .mesa{height:72%}
-.dock .go{padding-inline:14px}
+.hero .mesa{height:54%}
+.hero h1 img{height:auto;width:min(84vw,360px)}
+.three{flex-direction:column;align-items:stretch;width:min(100%,330px);margin:auto;gap:15px}
+.three .btn{min-height:54px}
+.online .two>img{width:210px}
 }
-@media(max-width:370px){.dock svg{display:none}.dock a{font-size:15px;padding-inline:9px}}
+@media(max-width:560px){.steps{gap:28px 18px}.b{width:58px;height:58px}.balls{height:62px}.steps h3{font-size:18px}.steps p{font-size:16px}.perks{gap:16px 12px}.perks li{grid-template-columns:44px minmax(0,1fr);gap:9px;font-size:14px}.perks i{width:44px;height:44px}}
+@media(max-width:370px){.dock svg{display:none}.dock a{font-size:21px;padding-inline:9px}.dock .go{font-size:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="android" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0zM7 9.6 5.2 6.5M17 9.6l1.800-3.100"/><path d="M8.800 13.500h.01M15.200 13.500h.01" stroke-width="2.600"/></symbol>
+  <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5.400 10.800 4.300v7.200H3zM11.900 4.100 21 2.800v8.700h-9.100zM3 12.600h7.800v7.200L3 18.700zM11.900 12.600H21v8.700l-9.100-1.300z"/></symbol>
+  <symbol id="web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.700 3.800 5.700 3.800 9S15 18.300 12 21c-3-2.700-3.800-5.700-3.800-9S9 5.700 12 3z"/></symbol>
+  <symbol id="baixar-i" viewBox="0 0 24 24"><path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="arquivo" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m10 11 3.500 2.700L10 16.400z" fill="currentColor"/></symbol>
+  <symbol id="instalar" viewBox="0 0 24 24"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="m9 12 2.200 2.300L15.200 10"/></symbol>
+  <symbol id="extrair" viewBox="0 0 24 24"><path d="M3 9V6a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1"/><path d="M2 13h11M9.500 9.700 13 13l-3.500 3.300"/></symbol>
+  <symbol id="janela" viewBox="0 0 24 24"><rect x="2.500" y="4" width="19" height="16" rx="2"/><path d="M2.500 8.500h19"/><path d="m10 11.200 4.800 3-4.800 3z" fill="currentColor"/></symbol>
+  <symbol id="girar" viewBox="0 0 24 24"><rect x="2" y="12" width="17" height="9.500" rx="2"/><path d="M9 7.500A6.500 6.500 0 0 1 20.500 9M21.500 5v4.500H17"/></symbol>
+  <symbol id="toque" viewBox="0 0 24 24"><path d="M9 11V5a1.800 1.800 0 0 1 3.600 0v5.500l4.600 1a2.500 2.500 0 0 1 2 2.800l-.7 4A3.500 3.500 0 0 1 15 21h-2.500a4 4 0 0 1-3.200-1.600L5 14.200c.8-1.200 2.300-1.200 3.200-.3l.8.800z"/><path d="M5.500 6a5.300 5.300 0 0 1 10.600 0"/></symbol>
+  <symbol id="taco" viewBox="0 0 24 24"><path d="M3 21 15.500 8.500"/><circle cx="18.500" cy="5.500" r="3"/></symbol>
+  <symbol id="escudo" viewBox="0 0 24 24"><path d="M12 2.500 20 5v6.500c0 4.800-3.300 8.300-8 10-4.700-1.700-8-5.200-8-10V5z"/></symbol>
+  <symbol id="esq" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" stroke-width="3"/></symbol>
+  <symbol id="dir" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" stroke-width="3"/></symbol>
+</svg>
+
 <header class="hero">
-  <img class="mesa" src="assets/mesa.webp" width="1625" height="865" alt="Bolas se espalhando na mesa, com a bola branca de estrela do jogador no meio" fetchpriority="high">
+  <img class="mesa" src="assets/mesa.webp" width="1920" height="750" alt="Bolas laranja e azuis no triângulo, com a sua bola branca de estrela no meio" fetchpriority="high">
   <div>
-    <h1><img src="assets/logo.webp" width="990" height="170" alt="Sinucaos"></h1>
-    <p>Você é uma bola na mesa de sinuca. Jogue contra o computador ou com um amigo.</p>
+    <h1><img src="assets/logo.webp" width="1015" height="505" alt="Robots Hate Ball"></h1>
+    <p>Você é uma bola na mesa de sinuca, e os robôs não gostam disso.</p>
+    <div class="three">
+      <a class="btn" data-so="android" href="https://github.com/punkeeka-dev/sinuca-caos/releases/latest/download/SinucaCaos.apk"><svg><use href="#android"/></svg>Android</a>
+      <a class="btn" data-so="windows" href="https://github.com/punkeeka-dev/sinuca-caos/releases/latest/download/SinucaCaos-Windows.zip"><svg><use href="#windows"/></svg>Windows</a>
+      <a class="btn" data-so="web" href="https://punkeeka-dev.github.io/sinuca-caos/"><svg><use href="#web"/></svg>Jogar no navegador</a>
+    </div>
   </div>
 </header>
 
 <main>
 <section class="band rules" id="regras"><div class="in">
-  <h2>Derrube as suas 7 e depois a 15</h2>
-  <div class="steps">
-    <div><div class="balls" aria-hidden="true"><span class="b big odd"><i>7</i></span><span class="b big even"><i>4</i></span></div>
-      <h3>A primeira bola decide</h3><p>A primeira bola derrubada define quem é ímpar e quem é par.</p></div>
-    <div><div class="balls" id="sete" aria-hidden="true"></div>
-      <h3>Limpe o seu grupo</h3><p>Ímpares são laranja e pares são azuis. Derrube as 7 do seu grupo.</p></div>
-    <div><div class="balls" aria-hidden="true"><span class="b big last"><i>15</i></span></div>
-      <h3>Feche com a 15</h3><p>Com as suas 7 fora da mesa, falta só a 15.</p></div>
+  <h2>Derrube as suas 7 bolas e depois a preta</h2>
+  <ol class="steps">
+    <li><div class="balls" aria-hidden="true"><span class="b odd"></span><span class="b even"></span></div>
+      <h3>Laranja contra azul</h3><p>A primeira bola derrubada define a cor de cada lado.</p></li>
+    <li><div class="balls" aria-hidden="true"><img src="assets/robo-base0.webp" width="74" height="74" alt=""></div>
+      <h3>Jogue com o seu robô</h3><p>Ele dá as tacadas. Você rola pela mesa e empurra as bolas para os buracos.</p></li>
+    <li><div class="balls" aria-hidden="true"><span class="b odd"></span></div>
+      <h3>Só vale na sua vez</h3><p>Se a sua bola cair na vez do rival, ela volta para a mesa.</p></li>
+    <li><div class="balls" aria-hidden="true"><span class="b final"></span></div>
+      <h3>Feche com a Bola Final</h3><p>Sem as suas 7 na mesa, a preta decide a partida.</p></li>
+  </ol>
+  <div class="turns">
+    <div><b><svg><use href="#taco"/></svg>Ataque</b><p>É a vez do seu robô. Empurre as suas bolas para os buracos.</p></div>
+    <div class="def"><b><svg><use href="#escudo"/></svg>Defenda</b><p>É a vez do rival. Fique na frente dos buracos e não deixe as bolas dele caírem.</p></div>
   </div>
-  <div class="level">
-    <div><h3>São 3 níveis, com 4 rodadas cada</h3><p>Ganhe mais rodadas que o rival para passar de nível. Se empatar em 2 a 2, a 5ª decide. A cada nível, o rival fica mais forte.</p></div>
-    <div class="rounds"><span>1ª</span><span>2ª</span><span>3ª</span><span>4ª</span><span>5ª<small>empate</small></span></div>
-  </div>
+  <ul class="facts">
+    <li>Você também cai no buraco. Enquanto a sua bola encosta na mesa, ainda dá para voltar.</li>
+    <li>Ir direto para o buraco, sem tentar uma bola, custa 5 segundos a mais fora.</li>
+  </ul>
 </div></section>
 
-<section class="band play" id="jogabilidade"><div class="in">
+<section class="band" id="jogabilidade"><div class="in">
   <h2>Você joga assim que sua bola for tocada</h2>
-  <figure class="shot"><img src="assets/partida.webp" width="1440" height="810" loading="lazy" alt="Partida em andamento vista de trás da bola do jogador">
-    <figcaption>Você é a bola branca com estrelas. A vermelha, com a seta em cima, é o rival.</figcaption></figure>
+  <figure class="shot"><img src="assets/partida.webp" width="1440" height="810" loading="lazy" alt="Partida vista de trás da bola do jogador, com o placar no topo">
+    <figcaption>Você é a bola branca com estrelas. A seta vermelha marca a bola do rival, e o topo mostra quem está atacando.</figcaption></figure>
   <div class="ctl">
     <div><h3>No celular</h3><dl>
       <div><dt>Lado esquerdo</dt><dd>Arraste para mover</dd></div>
       <div><dt>Lado direito</dt><dd>Arraste para virar a câmera</dd></div>
-      <div><dt>Botão Boost</dt><dd>Toque ou segure para acelerar</dd></div>
-      <div><dt>Posição</dt><dd>Jogue com o celular deitado</dd></div></dl></div>
+      <div><dt>Botão azul</dt><dd>Boost</dd></div>
+      <div><dt>Botão do robô</dt><dd>Muda seu robô entre Normal e Ataque</dd></div></dl></div>
     <div><h3>No computador</h3><dl>
       <div><dt>W A S D</dt><dd>Mover</dd></div>
       <div><dt>Mouse</dt><dd>Virar a câmera</dd></div>
       <div><dt>Espaço ou clique</dt><dd>Boost</dd></div>
-      <div><dt>Esc e M</dt><dd>Esc abre o menu e pausa; M liga ou desliga o som</dd></div></dl></div>
+      <div><dt>R</dt><dd>Muda seu robô entre Normal e Ataque</dd></div>
+      <div><dt>Esc</dt><dd>Pausa</dd></div></dl></div>
   </div>
   <div class="boost"><h3>Dois jeitos de usar o boost</h3>
-    <div><b>Boost normal: gasta 1 carga</b><div class="bar"><i style="width:35%"></i></div><p>Dê um toque rápido.</p></div>
-    <div><b>Boost forte: gasta 2 cargas</b><div class="bar"><i class="f" style="width:100%"></i></div><p>Segure até a parte de cima da barra.</p></div>
+    <div><b>Rápido: gasta 1 carga</b><div class="bar"><i style="width:50%"></i></div><p>Dê um toque ou clique rápido e dispare.</p></div>
+    <div><b>Forte com mira: gasta 2 cargas</b><div class="bar"><i style="width:100%;background:var(--red)"></i></div><p>Segure, arraste para mirar e solte.</p></div>
+    <p class="full">Pegue os cubos de giz da mesa para recarregar.</p>
   </div>
 </div></section>
 
-<section class="band friend"><div class="in">
-  <div><h2>Chame um amigo pelo código da sala</h2>
-    <div class="modes"><div><h3>1 contra 1</h3><p>Um contra o outro na mesma mesa.</p></div><div><h3>Cooperativo</h3><p>Vocês dois contra dois do computador.</p></div></div>
-    <p>Um cria a sala e o outro digita o código. Quem está no Android, no Windows e no navegador pode jogar junto, desde que os dois tenham a mesma versão.</p></div>
-  <img src="assets/bolacha.webp" width="512" height="512" loading="lazy" alt="Bolacha de chope do Sinucaos: bar desde 1986">
+<section class="band story"><div class="in">
+  <h2>Em Tacópolis, as bolas obedecem. Até uma delas desviar.</h2>
+  <p class="lead">Você acordou, e o Barão Robaron quer derreter qualquer bola que pense. Quem ajuda você a fugir é Robasic, um robô enferrujado que já jogou para ele.</p>
+</div><figure class="cine"><img src="assets/robaron.webp" width="1600" height="747" loading="lazy" alt="Robaron, um robô de cartola e capa, diz: Bola que pensa é bola derretida."></figure></section>
+
+<section class="band maps"><div class="in">
+  <h2>6 mapas, 12 robôs e 6 chefes com poderes</h2>
+  <p class="lead">Cada mapa tem uma partida, um chefe e uma corrida, em melhor de 3 rodadas. Escape do golpe do chefe, e ele fica tonto e perde a próxima tacada.</p>
+  <div class="row" id="mapas" tabindex="0" role="group" aria-label="Mapas da História"></div>
+  <div class="arrows"><button id="ant" aria-label="Mapa anterior"><svg><use href="#esq"/></svg></button><button id="prox" aria-label="Próximo mapa"><svg><use href="#dir"/></svg></button></div>
+</div></section>
+
+<section class="band modes"><div class="in">
+  <h2>Mais três modos para jogar sozinho ou com amigos</h2>
+  <div class="grid">
+    <div class="mode"><img src="assets/modo-royale.webp" width="960" height="540" loading="lazy" alt="Battle Royale em mesa redonda"><div><h3>Battle Royale</h3><p>16 bolas em uma mesa redonda que vai diminuindo. Caiu, está fora. A última bola vence.</p></div></div>
+    <div class="mode"><img src="assets/modo-corrida.webp" width="960" height="540" loading="lazy" alt="Corrida em pista de sinuca"><div><h3>Corrida</h3><p>8 bolas em pistas com rampas, boosts no chão, buracos e trechos sem proteção.</p></div></div>
+    <div class="mode"><img src="assets/modo-fun.webp" width="960" height="540" loading="lazy" alt="Fun Mode em mesa maior"><div><h3>Fun Mode</h3><p>Mesa maior, com 11 bolas para cada lado. Cada bola sua que você derruba deixa escolher 1 de 3 perks.</p></div></div>
+  </div>
+  <h3 class="sub">Alguns perks do Fun Mode</h3>
+  <ul class="perks" id="perks"></ul>
+</div></section>
+
+<section class="band"><div class="in two">
+  <img src="assets/oficina.webp" width="1280" height="720" loading="lazy" alt="Oficina do jogo, com bolas para comprar">
+  <div><h2>Monte a sua bola na Oficina</h2>
+    <p class="lead">Ganhe moedas nas partidas e troque por visuais.</p>
+    <ul class="list"><li><b>Lataria:</b> 15 pinturas para a bola</li><li><b>Verniz:</b> 15 brilhos com flocos soltos dentro do acrílico</li><li><b>Núcleo:</b> 15 visuais animados</li></ul>
+    <p style="margin-top:20px">Entre com Google ou com usuário e senha para guardar o progresso e começar com 150 moedas. Também dá para jogar como convidado.</p></div>
+</div></section>
+
+<section class="band online"><div class="in two">
+  <div><h2>Jogue online com quem estiver no lobby</h2>
+    <ul class="list"><li><b>Lobby:</b> escolha o modo e entre. A partida começa em 10 segundos, e bots completam as vagas.</li><li><b>Sala fechada:</b> crie a sala e mande o código para seus amigos.</li><li><b>Quantas pessoas:</b> até 8 no Battle Royale e na Corrida, e 2 nos outros modos.</li></ul>
+    <p style="margin-top:20px">Android, Windows e navegador jogam juntos. Mantenha o jogo atualizado para entrar na mesma sala.</p></div>
+  <img src="assets/bolacha.webp" width="512" height="512" loading="lazy" alt="Bolacha de bar do Robots Hate Ball: bar desde 1986">
 </div></section>
 
 <section class="band get" id="baixar"><div class="in">
   <h2>Escolha onde jogar</h2>
   <div class="dl">
-    <a id="android" href="https://github.com/punkeeka-dev/sinuca-caos/releases/latest/download/SinucaCaos.apk"><h3>Android</h3><span>Abra o arquivo no celular e confirme a instalação. Cerca de 37 MB.</span><b>Baixar APK</b></a>
-    <a id="windows" href="https://github.com/punkeeka-dev/sinuca-caos/releases/latest/download/SinucaCaos-Windows.zip"><h3>Windows</h3><span>Extraia tudo e abra SinucaCaos.exe. Cerca de 45 MB.</span><b>Baixar ZIP</b></a>
-    <a id="web" href="https://punkeeka-dev.github.io/sinuca-caos/"><h3>iPhone e navegador</h3><span>Não precisa instalar. No iPhone, jogue com o celular deitado.</span><b>Jogar agora</b></a>
+    <article class="card" data-so="android"><header><svg><use href="#android"/></svg><div><h3>Android</h3><p>Cerca de 87 MB</p></div></header>
+      <ol class="how"><li><span><svg><use href="#baixar-i"/></svg></span>Toque em Baixar APK</li><li><span><svg><use href="#arquivo"/></svg></span>Abra o arquivo SinucaCaos.apk no celular</li><li><span><svg><use href="#instalar"/></svg></span>Confirme a instalação</li></ol>
+      <a class="btn" data-so="android" href="https://github.com/punkeeka-dev/sinuca-caos/releases/latest/download/SinucaCaos.apk">Baixar APK</a></article>
+    <article class="card" data-so="windows"><header><svg><use href="#windows"/></svg><div><h3>Windows</h3><p>Cerca de 103 MB</p></div></header>
+      <ol class="how"><li><span><svg><use href="#baixar-i"/></svg></span>Clique em Baixar ZIP</li><li><span><svg><use href="#extrair"/></svg></span>Extraia tudo para uma pasta</li><li><span><svg><use href="#janela"/></svg></span>Abra SinucaCaos.exe</li></ol>
+      <a class="btn" data-so="windows" href="https://github.com/punkeeka-dev/sinuca-caos/releases/latest/download/SinucaCaos-Windows.zip">Baixar ZIP</a></article>
+    <article class="card" data-so="web"><header><svg><use href="#web"/></svg><div><h3>iPhone e navegador</h3><p>Sem instalar</p></div></header>
+      <ol class="how"><li><span><svg><use href="#toque"/></svg></span>Toque em Jogar agora</li><li><span><svg><use href="#web"/></svg></span>Espere o jogo carregar na página</li><li><span><svg><use href="#girar"/></svg></span>No celular, vire a tela de lado</li></ol>
+      <a class="btn" data-so="web" href="https://punkeeka-dev.github.io/sinuca-caos/">Jogar agora</a></article>
   </div>
-  <p class="note">O jogo avisa quando sai versão nova.</p>
+  <p class="note">No Android e no Windows, o jogo se atualiza ao abrir. Suas moedas, bolas, estrelas e etapas vencidas continuam com você.</p>
 </div></section>
 </main>
 
 <nav class="dock" aria-label="Navegação e download">
   <a href="#regras">Regras</a><a href="#jogabilidade">Jogabilidade</a>
-  <a class="go" id="go" href="#baixar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v10M5 8l5 5 5-5M3 18h14"/></svg>Baixar</a>
+  <a class="go" id="go" href="#baixar"><svg aria-hidden="true"><use href="#baixar-i"/></svg>Baixar</a>
 </nav>
 
 <script>
 {
   const el = id => document.getElementById(id);
-  el('sete').innerHTML = [[1,3,5,7,9,11,13,'odd'],[2,4,6,8,10,12,14,'even']]
-    .map(r => r.slice(0,7).map(n => `<span class="b ${r[7]}"><i>${n}</i></span>`).join('')).join('<span style="flex-basis:100%"></span>');
+
+  // lugar, primeiro robô, retrato e nome do chefe, golpe, como escapar
+  const mapas = [
+    ['Vila Ferrugem', 'Robdozer', 'roberto', 'Robertleman', 'Esconde a sua bola embaixo de uma cartola.', 'Siga a cartola certa.'],
+    ['Praça do Som', 'Robaldente', 'robson', 'Robeats', 'Empurra tudo com uma onda de som.', 'Use o boost quando o som chegar.'],
+    ['Campo de Lata', 'Robelle', 'robinson', 'Robarn', 'Enche a mesa de lama e solta o trator.', 'Bata de frente com o boost forte.'],
+    ['Centro Neon', 'Robouncer', 'robusto', 'Robear', 'Bate na mesa e divide ela em duas.', 'Coloque seu robô no Ataque.'],
+    ['Torre do Relógio', 'Robuzz', 'seu-robo', 'Robeterson', 'Volta o tempo da mesa.', 'Pare em cima da sombra.'],
+    ['Alto do Barão', 'Robuccaneer', 'robarao', 'Robaron', 'Abre a porta da fornalha.', 'Acerte a borda acesa para fechar a porta.']
+  ];
+  el('mapas').innerHTML = mapas.map(([lugar, robo, img, chefe, golpe, saida], i) => `<article class="map">
+    <img src="assets/mapa${i + 1}.webp" width="1120" height="560" loading="lazy" alt="Mapa ${lugar}">
+    <div><h3>${lugar}</h3><small>Primeiro você enfrenta ${robo}</small>
+    <div class="boss"><img src="assets/robo-${img}.webp" width="84" height="84" loading="lazy" alt=""><p><b>Chefe ${chefe}</b><br>${golpe}</p></div>
+    <p style="margin-top:12px"><b>Como escapar:</b> ${saida}</p></div></article>`).join('');
+  const anda = d => el('mapas').scrollBy({ left: d * (el('mapas').firstElementChild.offsetWidth + 16), behavior: 'smooth' });
+  el('ant').onclick = () => anda(-1);
+  el('prox').onclick = () => anda(1);
+
+  // posição na folha de ícones (4 por linha), nome, efeito
+  el('perks').innerHTML = [
+    [0, 'Bola de chumbo', '60% mais pesada'], [1, 'Ímã', 'Puxa as suas bolas de perto'],
+    [6, 'Braço de ferro', 'Seu robô taca 40% mais forte'], [7, 'Café duplo', 'Seu robô taca na metade do tempo'],
+    [8, 'Bis', 'Derrubou uma sua? Seu robô taca de novo'], [10, 'Congelar', 'Para o rival por 4 segundos'],
+    [11, 'Bola bomba', 'Joga longe tudo que está perto'], [12, 'Demolidor', 'O boost destrói a bola que acertar']
+  ].map(([n, nome, txt]) => `<li><i style="background-position:${n % 4 * 100 / 3}% ${(n >> 2) * 100 / 3}%"></i><span><b>${nome}</b>${txt}</span></li>`).join('');
 
   // Baixar: no Android e no Windows baixa direto; nos outros leva às opções.
   const ua = navigator.userAgent;
   const so = /android/i.test(ua) ? 'android' : /windows nt/i.test(ua) ? 'windows' : 'web';
-  el(so).classList.add('me');
+  document.querySelectorAll(`[data-so=${so}]`).forEach(e => e.classList.add('me'));
   if (so !== 'web') {
-    el('go').href = el(so).href;
+    el('go').href = document.querySelector(`a[data-so=${so}]`).href;
     el('go').setAttribute('aria-label', `Baixar para ${so === 'android' ? 'Android' : 'Windows'}`);
   }
 
