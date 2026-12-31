@@ -32,12 +32,12 @@
   // Alguns navegadores recusam prender o mouse; isso não atrapalha o jogo, então não mostra alerta.
   window.addEventListener("unhandledrejection", function (e) { if (/pointer ?lock/i.test(String(e.reason && e.reason.message || e.reason))) { e.preventDefault(); e.stopImmediatePropagation(); } });
   function falha(m) { $("carga").style.display = "flex"; $("aviso").textContent = "Não consegui abrir o jogo. Atualize a página. (" + m + ")"; }
-  var s = document.createElement("script"); s.src = "Build/fa6091e7f27e9e2b2339ac75d4f5148e.loader.js";
+  var s = document.createElement("script"); s.src = "Build/fbb9430a615b32d67b120268f4646500.loader.js";
   s.onerror = function () { falha("arquivo não carregou"); };
   s.onload = function () {
     createUnityInstance($("jogo"), {
-      dataUrl: "Build/c7bc83ba3b508e01e845ec722e16994e.data.unityweb", frameworkUrl: "Build/cb0dad41287006adba21d1045eec942e.framework.js.unityweb", codeUrl: "Build/bf8c3e29fa41bb062f4c1f5592fa07ef.wasm.unityweb",
-      companyName: "MyGame", productName: "Robots Hate Ball", productVersion: "1.15",
+      dataUrl: "Build/b60cf838c94d733630c8d01526893285.data.unityweb", frameworkUrl: "Build/88b3311eceed8f54e9c82c0ffd1a952e.framework.js.unityweb", codeUrl: "Build/6b44e610870ea0ef2f175bc066bfc042.wasm.unityweb",
+      companyName: "MyGame", productName: "Robots Hate Ball", productVersion: "1.16",
       streamingAssetsUrl: "StreamingAssets", devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2), showBanner: function (m, t) { if (t === "error") falha(m); }
     }, function (p) { $("barra").style.width = Math.round(p * 100) + "%"; })
     .then(function () { $("carga").style.display = "none"; $("jogo").focus(); }).catch(function (e) { falha(e); });
